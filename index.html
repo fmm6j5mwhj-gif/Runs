@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mijn runs">
+<meta name="theme-color" content="#d6452b">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Mijn runs</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* VOICE: sporty and precise, like reading a watch face: calm surfaces, loud numbers
+   IDEA: the athletics track: tartan red, white lane lines, lap splits
+   PICTURE: the route map coloured by pace; the heatmap glowing where you run most
+   COLOUR and TYPE: tartan red on chalk white / graphite at night; Barlow Condensed numbers, Barlow text
+   LAYOUT: phone-first single column up to 720px, app bar, bottom tab bar, full-bleed maps */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2ef,#111315);--sf:light-dark(#fff,#1b1e21);--sf2:light-dark(#e7e7e2,#262a2e);--ink:light-dark(#15171a,#ecebe7);--mut:light-dark(#61656a,#9ca1a7);--line:light-dark(#dcdcd5,#2d3236);--acc:light-dark(#d6452b,#ff6b4f);--c-hr:light-dark(#b8235a,#ff5c93);--c-alt:light-dark(#6b6f75,#a9aeb4);--c-cad:light-dark(#2a62c9,#6aa1ff);--c-vo:light-dark(#7a46c9,#b48cff);--c-gct:light-dark(#0f7d8c,#4cc6d6);--ok:light-dark(#1f8a4c,#4fd08a);--slow:light-dark(#c25a00,#ffad5c);--fast:light-dark(#2a62c9,#6aa1ff);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--nav:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.n{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:1000;background:var(--bg);padding:calc(var(--top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px}
+.bar h1{margin:0;font:700 30px/1.05 "Barlow Condensed",sans-serif;flex:1}
+.bar h1 small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--mut)}
+.ib{min-width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;padding:0 14px}
+.imp{background:var(--acc);color:#fff;border:0;font-weight:600;display:flex;gap:6px;align-items:center}
+.ib svg{width:20px;height:20px}
+.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<header class="bar"><div class="wrap">
+  <h1>Mijn runs<small id="sub">Je hardloopdata uit Garmin Connect</small></h1>
+  <label class="ib imp" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>Importeer</label>
+  <input type="file" id="file" multiple hidden>
+  <button class="ib" id="syncBtn" aria-label="Nieuwe runs ophalen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></button>
+  <button class="ib" id="setBtn" aria-label="Instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+
+<style>
+main{padding:0 0 calc(var(--nav) + var(--bot) + 24px)}
+.demo{margin:14px 16px 0;padding:12px 14px;border-radius:12px;background:var(--sf2);font-size:14px;color:var(--mut)}
+.demo b{color:var(--ink)}
+.month{display:flex;justify-content:space-between;align-items:baseline;margin:22px 16px 8px;font-weight:600;color:var(--mut);font-size:14px}
+.month .n{font-size:18px;color:var(--ink)}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin:0 12px 8px;padding:12px;border-radius:14px;background:var(--sf);border:1px solid var(--line);width:calc(100% - 24px);text-align:left}
+.card svg{width:64px;height:64px;border-radius:10px;background:var(--sf2)}
+.card h3{margin:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .d{font-size:13px;color:var(--mut)}
+.kv{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:2px}
+.kv span{font-size:22px;line-height:1.1}
+.kv small{font:500 12px Barlow,sans-serif;color:var(--mut);margin-left:2px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);margin-left:6px;vertical-align:2px}
+.empty{margin:40px 20px;text-align:center;color:var(--mut)}
+</style>
+<main>
+<section id="v-list" class="wrap"><div id="list"></div></section>
+
+<style>
+.dh{display:flex;gap:8px;align-items:flex-start;padding:12px 16px 10px}
+.dh h2{margin:0;font:700 28px/1.05 "Barlow Condensed",sans-serif;text-wrap:balance}
+.dh p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.back{flex:none;height:40px;width:40px;border-radius:20px;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center}
+.mapbox{position:relative;height:min(58vh,440px);background:var(--sf2)}
+.mapbox>div{position:absolute;inset:0}
+.nomap{display:grid;place-items:center;height:100%;color:var(--mut);padding:20px;text-align:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--sf);font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;align-items:center;gap:8px;padding:2px 16px 0;font-size:12px;color:var(--mut)}
+.legend i{flex:1;height:6px;border-radius:3px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 16px 4px}
+.hero div{font-size:13px;color:var(--mut)}
+.hero .n{display:block;font-size:clamp(30px,9vw,42px);line-height:1;color:var(--ink)}
+.hero .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}
+.box{margin:12px 12px 0;padding:14px;border-radius:14px;background:var(--sf);border:1px solid var(--line)}
+.box h4{margin:0 0 10px;font-size:15px;font-weight:600}
+.tg{display:flex;gap:12px;align-items:center}
+.tg .big{font-size:30px;line-height:1}
+.tg .st{flex:1;font-size:14px;color:var(--mut)}
+.tg .st b{color:var(--ink)}
+.pill{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--sf2);font-size:14px;font-weight:600}
+.ok{color:var(--ok)}.slow{color:var(--slow)}.fast{color:var(--fast)}
+.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ed input{width:84px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid div{font-size:13px;color:var(--mut)}
+.grid .n{display:block;font-size:26px;line-height:1.05;color:var(--ink)}
+.grid .n small{font:500 12px Barlow,sans-serif;color:var(--mut)}
+.zr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.zr .tr{height:14px;border-radius:7px;background:var(--sf2);overflow:hidden}
+.zr .tr i{display:block;height:100%;border-radius:7px}
+.zr .t{text-align:right;font-variant-numeric:tabular-nums}
+.ch{margin-top:14px}
+.ch:first-of-type{margin-top:0}
+.ch .hd{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.ch .hd span{font:700 18px "Barlow Condensed",sans-serif}
+.fig{position:relative;height:120px;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 11px Barlow,sans-serif;fill:var(--mut)}
+.hint{font-size:12px;color:var(--mut);margin:-4px 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:12px;text-align:right;padding:4px 8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.rest td{color:var(--mut)}
+.km{background:var(--sf);color:var(--ink);border:1.5px solid var(--ink);border-radius:9px;font:700 11px/15px Barlow,sans-serif;text-align:center}
+.leaflet-container{background:var(--sf2);font-family:Barlow,sans-serif}
+.leaflet-control-attribution{font-size:10px}
+</style>
+<section id="v-run" class="wrap" hidden>
+  <div class="dh"><button class="back" id="back" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="rName"></h2><p id="rDate"></p></div></div>
+  <div class="mapbox"><div id="rmap"></div></div>
+  <div class="chips" id="colBy" role="group" aria-label="Route kleuren op"></div>
+  <div class="legend" id="leg"></div>
+  <div class="hero" id="hero"></div>
+  <div class="box" id="tgt"></div>
+  <div class="box"><h4>Statistieken</h4><div class="grid" id="stats"></div></div>
+  <div class="box" id="zones"></div>
+  <div class="box"><h4>Grafieken</h4><p class="hint">Sleep over een grafiek om het punt op de kaart te zien.</p><div id="charts"></div></div>
+  <div class="box" id="laps"></div>
+</section>
+
+<style>
+#v-heat{position:fixed;inset:calc(var(--top) + 65px) 0 calc(var(--nav) + var(--bot)) 0;z-index:1}
+#hmap{position:absolute;inset:0;background:#1a1c1e}
+.hp{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--sf) 94%,transparent);border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hp .chips{padding:0 0 6px}
+.hp p{margin:0;font-size:13px;color:var(--mut)}
+.hp details summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.hs{display:flex;gap:10px;width:100%;align-items:center;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14px}
+.hs b{font:700 20px "Barlow Condensed",sans-serif;width:28px;color:var(--acc)}
+.hs span{flex:1}
+.hs small{color:var(--mut)}
+.hscale{height:6px;border-radius:3px;margin:6px 0 2px;background:linear-gradient(90deg,#4a2a9a,#d4344f,#ff8a3d,#ffd36b,#fff7e0)}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+</style>
+<section id="v-heat" hidden>
+  <div id="hmap"></div>
+  <div class="hp">
+    <div class="chips" id="hper" role="group" aria-label="Periode"></div>
+    <p id="hsum"></p>
+    <div class="hscale"></div><div class="hl"><span>1× gelopen</span><span>vaak gelopen</span></div>
+    <details id="hdet"><summary>Jouw hotspots</summary><div id="hlist"></div></details>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 12px 0}
+.tiles div{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--mut)}
+.tiles .n{display:block;font-size:34px;line-height:1;color:var(--ink)}
+.tiles .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}
+.wk{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:18px}
+.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px;font-size:10px;color:var(--mut)}
+.wk i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 1px 1px;min-height:2px}
+.wk div.now i{background:var(--ink)}
+.wk b{font:600 11px "Barlow Condensed",sans-serif;color:var(--ink)}
+.rec{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left;font-size:14px}
+.rec .n{font-size:20px}
+</style>
+<section id="v-stats" class="wrap" hidden><div id="st"></div></section>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:var(--sf);border-top:1px solid var(--line);padding-bottom:var(--bot)}
+.nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
+.nav a svg{width:24px;height:24px}
+.nav a[aria-current=page]{color:var(--acc)}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--bot) + 12px);z-index:1100;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 6px 24px rgb(0 0 0/.25)}
+.toast progress{width:100%;margin-top:6px;accent-color:var(--acc)}
+.sheet{position:fixed;inset:0;z-index:1200;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + var(--bot))}
+.sheet h3{margin:0 0 4px;font:700 26px "Barlow Condensed",sans-serif}
+.sheet h4{margin:18px 0 6px;font-size:15px}
+.sheet ol{padding-left:20px;margin:6px 0;font-size:15px}
+.sheet li{margin:4px 0}
+.sheet p{font-size:14px;color:var(--mut);margin:6px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input{width:96px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf);padding:0 10px;font-size:16px}
+.danger{border-color:color-mix(in srgb,var(--acc) 50%,transparent);color:var(--acc)}
+</style>
+<nav class="nav" aria-label="Weergave"><div class="wrap">
+  <a href="#runs" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Trainingen</a>
+  <a href="#heatmap" data-v="heat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Heatmap</a>
+  <a href="#totaal" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Totaal</a>
+</div></nav>
+<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="sheet" hidden><div>
+  <h3>Instellingen</h3>
+  <h4>Maximale hartslag</h4>
+  <p>Gebruikt voor de hartslagzones. Laat leeg om je hoogst gemeten hartslag te gebruiken.</p>
+  <div class="row"><input id="maxHr" type="number" inputmode="numeric" min="120" max="230" placeholder="auto"> <span id="maxHrAuto" style="color:var(--mut);font-size:14px"></span></div>
+  <h4>Automatisch bijwerken via Intervals.icu</h4>
+  <p>Koppel Garmin Connect aan je gratis Intervals.icu-account. Je vindt je atleet-ID en API-sleutel op intervals.icu onder <i>Settings → Developer Settings</i>.</p>
+  <div id="icuOff"><div class="row"><input id="icuId" placeholder="i123456" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Atleet-ID" style="width:120px"><input id="icuKey" type="password" placeholder="API-sleutel" autocomplete="off" aria-label="API-sleutel" style="flex:1;min-width:160px"></div>
+  <div class="row" style="margin-top:8px"><button class="pill" id="icuGo" style="background:var(--acc);color:#fff;border:0">Koppelen en ophalen</button></div>
+  <p>De sleutel wordt alleen op dit toestel bewaard en gaat alleen naar intervals.icu.</p></div>
+  <div id="icuOn" hidden><p id="icuStat"></p><div class="row"><button class="pill" id="icuNow">Nu ophalen</button><button class="pill danger" id="icuOut">Ontkoppelen</button></div></div>
+  <h4>Handmatig importeren</h4>
+  <ol>
+    <li><b>Eén training:</b> open de activiteit op connect.garmin.com, tik op het tandwiel en kies <i>Origineel exporteren</i>. Importeer de .zip direct hier.</li>
+    <li><b>Alles in één keer:</b> vraag in je Garmin-account via <i>Accountgegevensbeheer → Je gegevens exporteren</i> een export aan. Je krijgt een link naar een .zip; importeer die hier, hij doorzoekt alle mappen.</li>
+    <li>Ook .fit, .gpx en .tcx los werken. FIT bevat het meeste: doel pace uit je workout, verticale oscillatie, grondcontacttijd.</li>
+  </ol>
+  <p>Alles blijft op dit toestel, in je browser. Er gaat niets naar een server.</p>
+  <h4>Gegevens</h4>
+  <div class="row"><button class="pill danger" id="wipe">Alle trainingen wissen</button><span id="wipeQ" hidden>Zeker weten? <button class="pill danger" id="wipeY">Ja, wis</button> <button class="pill" id="wipeN">Nee</button></span></div>
+  <div class="row" style="margin-top:18px"><button class="pill" id="close" style="width:100%;min-height:46px">Klaar</button></div>
+</div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script id="fitlib">
+/* ---------- Bestanden lezen: FIT, GPX, TCX, ZIP ---------- */
+const FIT_EPOCH=631065600, SEMI=180/2147483648;
+const FIT_BASE={0:[1,255],1:[1,127],2:[1,255],3:[2,32767],4:[2,65535],5:[4,2147483647],6:[4,4294967295],7:[1,null],8:[4,null],9:[8,null],10:[1,0],11:[2,0],12:[4,0],13:[1,null],14:[8,null],15:[8,null],16:[8,null]};
+const FIT_KEEP=new Set([0,18,19,20,26,27]);
+function fitRead(dv,p,t,le){switch(t){case 0:case 2:case 10:case 13:return dv.getUint8(p);case 1:return dv.getInt8(p);case 3:return dv.getInt16(p,le);case 4:case 11:return dv.getUint16(p,le);case 5:return dv.getInt32(p,le);case 6:case 12:return dv.getUint32(p,le);case 8:return dv.getFloat32(p,le);case 9:return dv.getFloat64(p,le);default:return null}}
+function parseFIT(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  if(buf.byteLength<14||String.fromCharCode(u8[8],u8[9],u8[10],u8[11])!=='.FIT')throw new Error('geen geldig FIT-bestand');
+  const hs=u8[0],end=Math.min(hs+dv.getUint32(4,true),buf.byteLength),td=new TextDecoder();
+  const defs=[],out={};let p=hs,last=0;
+  while(p<end){
+    const h=u8[p++];let d,ts=null;
+    if(h&0x80){d=defs[(h>>5)&3];const o=h&31;ts=last-(last%32)+o;if(o<last%32)ts+=32;last=ts}
+    else if(h&0x40){
+      const le=u8[p+1]===0,g=dv.getUint16(p+2,le),n=u8[p+4];p+=5;
+      const f=[];let size=0,tsOff=-1;
+      for(let i=0;i<n;i++){const num=u8[p],sz=u8[p+1],bt=u8[p+2]&31;if(num===253)tsOff=size;f.push([num,sz,bt]);size+=sz;p+=3}
+      if(h&0x20){const nd=u8[p++];for(let i=0;i<nd;i++){size+=u8[p+1];p+=3}}
+      defs[h&15]={g,le,f,size,tsOff};continue}
+    else d=defs[h&15];
+    if(!d)throw new Error('beschadigd FIT-bestand');
+    if(p+d.size>buf.byteLength)break;
+    if(!FIT_KEEP.has(d.g)){if(d.tsOff>=0){const v=dv.getUint32(p+d.tsOff,d.le);if(v!==4294967295)last=v}p+=d.size;continue}
+    const m={};let q=p;
+    for(const [num,sz,bt] of d.f){
+      const b=FIT_BASE[bt]||[1,null];
+      if(bt===7){let e=q;while(e<q+sz&&u8[e])e++;m[num]=td.decode(u8.subarray(q,e))}
+      else if(sz>=b[0]){const v=fitRead(dv,q,bt,d.le);m[num]=v===null||(b[1]!==null&&v===b[1])||Number.isNaN(v)?null:v}
+      q+=sz}
+    p+=d.size;
+    if(m[253]!=null)last=m[253];else if(ts!==null)m[253]=ts;
+    (out[d.g]||(out[d.g]=[])).push(m)}
+  return out}
+
+function buildFromFIT(M,fname){
+  const fid=(M[0]||[])[0]||{};
+  if(fid[0]!=null&&fid[0]!==4)return{skip:'geen activiteit'};
+  const S=(M[18]||[])[0]||{};
+  if(S[5]!=null&&S[5]!==1)return{skip:'geen hardloopactiviteit'};
+  const d=(v,s,o=0)=>v==null?null:v/s-o;
+  const pts=(M[20]||[]).map(r=>({t:r[253]!=null?r[253]+FIT_EPOCH:null,lat:r[0]!=null&&r[1]!=null&&r[0]!==0?r[0]*SEMI:null,lon:r[0]!=null&&r[1]!=null&&r[0]!==0?r[1]*SEMI:null,
+    alt:r[78]!=null?r[78]/5-500:d(r[2],5,500),hr:r[3]||null,spd:d(r[73]??r[6],1000),cad:r[4]!=null?(r[4]+(r[53]||0)/128)*2:null,
+    vo:d(r[39],10),gct:d(r[41],10),vr:d(r[83],100),sl:d(r[85],10),pwr:r[7]??null,d:d(r[5],100)}));
+  const laps=(M[19]||[]).map(l=>({st:l[2]!=null?l[2]+FIT_EPOCH:null,el:d(l[7],1000),tm:d(l[8],1000),d:d(l[9],100),spd:d(l[110]??l[13],1000),int:l[23]??null,step:l[71]??null}));
+  const steps=(M[27]||[]).map((s,i)=>({i:s[254]??i,name:s[0]||'',dtype:s[1],ttype:s[3],tval:s[4],lo:s[5],hi:s[6],int:s[7]??null}));
+  const wkt=((M[26]||[])[0]||{})[8]||'';
+  return finishRun({src:'FIT',start:S[2]!=null?S[2]+FIT_EPOCH:null,name:wkt,wkt,pts,laps,steps,
+    dist:d(S[9],100),tm:d(S[8],1000),el:d(S[7],1000),hr:S[16]??null,maxHr:S[17]??null,asc:S[22]??null,desc:S[23]??null,kcal:S[11]??null,te:d(S[24],10)})}
+
+function parseXMLTrack(text,fname){
+  const doc=new DOMParser().parseFromString(text,'application/xml');
+  const by=(el,n)=>el.getElementsByTagNameNS('*',n),txt=(el,n)=>{const c=by(el,n)[0];return c?c.textContent.trim():null};
+  const num=v=>v==null||v===''||isNaN(+v)?null:+v;
+  const tcx=by(doc,'Trackpoint').length>0;
+  if(tcx){const a=by(doc,'Activity')[0];if(a&&a.getAttribute('Sport')&&!/run/i.test(a.getAttribute('Sport')))return{skip:'geen hardloopactiviteit'}}
+  else{const ty=txt(doc,'type');if(ty&&!/run|hardloop|1/i.test(ty))return{skip:'geen hardloopactiviteit'}}
+  const nodes=[...by(doc,tcx?'Trackpoint':'trkpt')];
+  const pts=nodes.map(n=>{
+    const hrEl=tcx?by(n,'HeartRateBpm')[0]:null,cad=num(txt(n,tcx?'RunCadence':'cad'));
+    return{t:Date.parse(txt(n,tcx?'Time':'time'))/1000||null,
+      lat:tcx?num(txt(n,'LatitudeDegrees')):num(n.getAttribute('lat')),lon:tcx?num(txt(n,'LongitudeDegrees')):num(n.getAttribute('lon')),
+      alt:num(txt(n,tcx?'AltitudeMeters':'ele')),hr:tcx?(hrEl?num(txt(hrEl,'Value')):null):num(txt(n,'hr')),
+      cad:cad!=null?cad*2:null,spd:tcx?num(txt(n,'Speed')):null,d:tcx?num(txt(n,'DistanceMeters')):null,pwr:num(txt(n,tcx?'Watts':'power'))}});
+  const nm=tcx?null:txt(by(doc,'trk')[0]||doc,'name');
+  return finishRun({src:tcx?'TCX':'GPX',name:nm||'',pts})}
+
+async function unzip(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65600);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('ongeldige zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[],td=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(name.endsWith('/'))continue;
+    out.push({name,get:async()=>{const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.slice(ds,ds+cs);
+      if(meth===0)return raw.buffer;if(meth!==8)throw new Error('zip-compressie niet ondersteund');
+      return await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}})}
+  return out}
+
+async function ingestBuffer(buf,name){
+  let u=new Uint8Array(buf);
+  if(u[0]===0x1f&&u[1]===0x8b){buf=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();u=new Uint8Array(buf)}
+  if(u.length>12&&u[8]===46&&u[9]===70&&u[10]===73&&u[11]===84)return buildFromFIT(parseFIT(buf),name);
+  const txt=new TextDecoder().decode(u);
+  if(/<(gpx|TrainingCenterDatabase)/.test(txt))return parseXMLTrack(txt,name);
+  throw new Error('onbekend bestandsformaat')}
+function hav(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+function stepTarget(s){
+  if(!s)return null;
+  if(s.ttype===0&&!s.tval&&(s.lo||s.hi)){let a=(s.lo||s.hi)/1000,b=(s.hi||s.lo)/1000;if(a>b)[a,b]=[b,a];return{lo:a,hi:b}}
+  return null}
+function stepHr(s){if(s&&s.ttype===1&&!s.tval&&s.lo>100&&s.hi>100)return[s.lo-100,s.hi-100];return null}
+
+function finishRun(o){
+  const P=o.pts.filter(p=>p.t!=null).sort((a,b)=>a.t-b.t);
+  if(P.length<10)return{skip:'te weinig meetpunten'};
+  const has=k=>P.some(p=>p[k]!=null);
+  if(!has('d')){let acc=0,pv=null;for(const p of P){if(p.lat!=null){if(pv)acc+=hav(pv.lat,pv.lon,p.lat,p.lon);pv=p}p.d=acc}}
+  else{let pv=0;for(const p of P){if(p.d==null)p.d=pv;pv=p.d}}
+  if(P.filter(p=>p.spd!=null).length<P.length*.5){let j=0;for(let i=0;i<P.length;i++){while(j<i&&P[i].t-P[j].t>8)j++;const dt=P[i].t-P[j].t;P[i].spd=dt>0?(P[i].d-P[j].d)/dt:null}}
+  const avg=(k,f)=>{let s=0,n=0;for(const p of P)if(p[k]!=null&&(!f||f(p))){s+=p[k];n++}return n?s/n:null};
+  const mx=k=>{let m=null;for(const p of P)if(p[k]!=null&&(m==null||p[k]>m))m=p[k];return m};
+  const mov=p=>p.spd==null||p.spd>1.2;
+  const t0=P[0].t,t1=P[P.length-1].t,dist=o.dist||P[P.length-1].d;
+  let movT=0;for(let i=1;i<P.length;i++){const dt=P[i].t-P[i-1].t;if(dt<30&&(P[i].spd==null||P[i].spd>0.6))movT+=dt}
+  const tm=o.tm||movT||t1-t0;
+  let asc=0,desc=0;{let ref=null;for(const p of P){if(p.alt==null)continue;if(ref==null)ref=p.alt;const dd=p.alt-ref;if(dd>=3){asc+=dd;ref=p.alt}else if(dd<=-3){desc-=dd;ref=p.alt}}}
+  const steps=o.steps||[],sMap=new Map(steps.map(s=>[s.i,s]));
+  const lapStat=(a,b)=>{const q=P.filter(p=>p.t>=a&&p.t<b),av=(k,f)=>{let s=0,n=0;for(const p of q)if(p[k]!=null&&(!f||f(p))){s+=p[k];n++}return n?s/n:null};
+    return{hr:av('hr'),mhr:q.reduce((m,p)=>p.hr>m?p.hr:m,0)||null,cad:av('cad',mov),vo:av('vo',mov),gct:av('gct',mov),d0:q.length?q[0].d:null,d1:q.length?q[q.length-1].d:null}};
+  let laps=[];
+  if(o.laps&&o.laps.length>1){let prev=t0;
+    laps=o.laps.map(l=>{const st=l.st??prev,el=l.el??l.tm??0;prev=st+el;const s=lapStat(st,st+el),step=sMap.get(l.step);
+      const dd=l.d??(s.d1!=null?s.d1-s.d0:0),tt=l.tm??el;
+      return{st,tm:tt,d:dd,spd:l.spd||(tt?dd/tt:null),int:l.int??(step?step.int:null),name:step?step.name:'',tgt:stepTarget(step),thr:stepHr(step),hr:s.hr,mhr:s.mhr,cad:s.cad,vo:s.vo,gct:s.gct,d0:s.d0}});}
+  else{let k=1,st=t0,sd=0;
+    for(let i=1;i<P.length;i++){if(P[i].d>=k*1000||i===P.length-1){const last=i===P.length-1&&P[i].d<k*1000;if(last&&P[i].d-sd<150&&laps.length)break;const s=lapStat(st,P[i].t+.01),dd=P[i].d-sd,tt=P[i].t-st;
+      laps.push({st,tm:tt,d:dd,spd:tt?dd/tt:null,int:null,name:'',tgt:null,hr:s.hr,mhr:s.mhr,cad:s.cad,vo:s.vo,gct:s.gct,d0:sd,auto:1});st=P[i].t;sd=P[i].d;k++}}}
+  const act=steps.filter(s=>stepTarget(s)&&(s.int==null||s.int===0));
+  const uniq=[...new Set(act.map(s=>{const t=stepTarget(s);return t.lo.toFixed(3)+'|'+t.hi.toFixed(3)}))];
+  const tg=uniq.length===1?stepTarget(act[0]):uniq.length>1?{multi:1}:null;
+  const stride=Math.max(1,Math.ceil(P.length/1500)),keys=['lat','lon','alt','hr','spd','cad','vo','gct','vr','sl','pwr'],s={t:[],d:[]};
+  const used=keys.filter(has);for(const k of used)s[k]=[];
+  const r1=v=>Math.round(v*10)/10,r5=v=>Math.round(v*1e5)/1e5;
+  for(let i=0;i<P.length;i+=stride){const p=P[i];s.t.push(p.t-t0);s.d.push(Math.round(p.d));for(const k of used){const v=p[k];s[k].push(v==null?null:(k==='lat'||k==='lon'?r5(v):k==='spd'?Math.round(v*1000)/1000:r1(v)))}}
+  const track=[];let bb=null;
+  {let pv=null;for(const p of P){if(p.lat==null)continue;if(!pv||hav(pv.lat,pv.lon,p.lat,p.lon)>=15){track.push(r5(p.lat),r5(p.lon));pv=p;
+    if(!bb)bb=[p.lat,p.lon,p.lat,p.lon];else{bb[0]=Math.min(bb[0],p.lat);bb[1]=Math.min(bb[1],p.lon);bb[2]=Math.max(bb[2],p.lat);bb[3]=Math.max(bb[3],p.lon)}}}}
+  const start=o.start||t0,hour=new Date(start*1000).getHours();
+  return{id:Math.round(start),start:start*1000,src:o.src,demo:!!o.demo,name:o.name||(hour<12?'Ochtendrun':hour<18?'Middagrun':'Avondrun'),wkt:o.wkt||'',
+    dist,tm,el:o.el||t1-t0,spd:dist/tm,maxSpd:mx('spd'),hr:o.hr??avg('hr'),maxHr:o.maxHr??mx('hr'),cad:avg('cad',mov),vo:avg('vo',mov),gct:avg('gct',mov),vr:avg('vr',mov),sl:avg('sl',mov),pwr:avg('pwr',mov),
+    asc:o.asc??(has('alt')?Math.round(asc):null),desc:o.desc??(has('alt')?Math.round(desc):null),kcal:o.kcal??null,te:o.te??null,
+    tg,mt:null,laps,autoLaps:!(o.laps&&o.laps.length>1),s,track,bb}}
+</script>
+
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NF=(a,b)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:a,maximumFractionDigits:b});
+const n0=NF(0,0),n1=NF(1,1),n2=NF(2,2);
+const km=m=>n2.format(m/1000);
+const pace=v=>{if(!v||v<.3)return'–';const s=Math.round(1000/v);if(s>5999)return'–';return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const psec=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const dur=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`:`${m}:${String(x).padStart(2,'0')}`};
+const dShort=new Intl.DateTimeFormat('nl-NL',{weekday:'short',day:'numeric',month:'short'}),dLong=new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),tFmt=new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit'}),mFmt=new Intl.DateTimeFormat('nl-NL',{month:'long',year:'numeric'});
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const RAMP=['#3366cc','#3d97d6','#5bbfc2','#b9cf63','#f2b441','#f07932','#d6352a'];
+
+/* ---------- opslag ---------- */
+const DB={db:null,
+  async open(){try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('mijnruns',1);r.onupgradeneeded=()=>r.result.createObjectStore('runs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){this.db=null}},
+  req(mode,fn){return new Promise(res=>{try{const tx=this.db.transaction('runs',mode),q=fn(tx.objectStore('runs'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>res(null)}catch(e){res(null)}})},
+  async all(){return this.db?(await this.req('readonly',s=>s.getAll()))||[]:[]},
+  put(r){return this.db?this.req('readwrite',s=>s.put(r)):null},
+  clear(){return this.db?this.req('readwrite',s=>s.clear()):null}};
+let SET={};try{SET=JSON.parse(localStorage.getItem('mijnruns.set')||'{}')}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('mijnruns.set',JSON.stringify(SET))}catch(e){}};
+let RUNS=[],DEMO=false;
+const autoMax=()=>{let m=0;for(const r of RUNS)if(r.maxHr>m)m=r.maxHr;return m||190};
+const maxHr=()=>SET.maxHr||autoMax();
+
+/* ---------- toast ---------- */
+let tT;const toast=(html,ms=3500)=>{const t=$('#toast');t.innerHTML=html;t.hidden=false;clearTimeout(tT);if(ms)tT=setTimeout(()=>t.hidden=true,ms)};
+
+/* ---------- lijst ---------- */
+function mini(r){
+  const t=r.track;if(!t||t.length<4)return'<svg viewBox="0 0 64 64"><text x="32" y="36" text-anchor="middle" font-size="10" fill="currentColor" opacity=".5">geen GPS</text></svg>';
+  const c=Math.cos(t[0]*Math.PI/180);let a=1e9,b=1e9,x=-1e9,y=-1e9;
+  for(let i=0;i<t.length;i+=2){const X=t[i+1]*c,Y=-t[i];a=Math.min(a,X);b=Math.min(b,Y);x=Math.max(x,X);y=Math.max(y,Y)}
+  const sc=50/Math.max(x-a,y-b,1e-6),ox=7+(50-(x-a)*sc)/2,oy=7+(50-(y-b)*sc)/2;let d='';
+  const st=Math.max(2,2*Math.floor(t.length/240));
+  for(let i=0;i<t.length;i+=st)d+=(i?'L':'M')+((t[i+1]*c-a)*sc+ox).toFixed(1)+' '+((-t[i]-b)*sc+oy).toFixed(1);
+  return`<svg viewBox="0 0 64 64"><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function renderList(){
+  const el=$('#list'),tot=RUNS.reduce((s,r)=>s+r.dist,0);
+  $('#sub').textContent=RUNS.length?`${RUNS.length} trainingen · ${n0.format(tot/1000)} km`:'Je hardloopdata uit Garmin Connect';
+  if(!RUNS.length){el.innerHTML='<p class="empty">Nog geen trainingen. Tik op <b>Importeer</b> en kies je .fit-, .gpx- of .zip-bestanden uit Garmin Connect.</p>';return}
+  let h=DEMO?'<p class="demo"><b>Dit zijn voorbeeldtrainingen.</b> Ze verdwijnen zodra je je eigen Garmin-bestanden importeert. Tik op het tandwiel voor uitleg over exporteren.</p>':'',cur='';
+  const months={};for(const r of RUNS){const k=mFmt.format(r.start);months[k]=(months[k]||0)+r.dist}
+  for(const r of RUNS){const k=mFmt.format(r.start);
+    if(k!==cur){cur=k;h+=`<div class="month"><span>${k[0].toUpperCase()+k.slice(1)}</span><span class="n">${km(months[k])} km</span></div>`}
+    const tg=r.mt||r.tg;
+    h+=`<button class="card" data-id="${r.id}">${mini(r)}<div><h3>${esc(r.name)}${tg?'<span class="tag">doel</span>':''}</h3><div class="d">${dShort.format(r.start)} · ${tFmt.format(r.start)}</div>
+      <div class="kv n"><span>${km(r.dist)}<small>km</small></span><span>${dur(r.tm)}</span><span>${pace(r.spd)}<small>/km</small></span>${r.hr?`<span>${Math.round(r.hr)}<small>bpm</small></span>`:''}</div></div></button>`}
+  el.innerHTML=h}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)location.hash='run-'+b.dataset.id});
+
+/* ---------- detail ---------- */
+let cur=null,rmap=null,rLay=null,rTiles=null,cursorMk=null,colorKey='spd',charts=[],editing=false;
+const CH=[
+  {k:'spd',label:'Pace',unit:'/km',col:'var(--acc)',inv:1,val:v=>v>.8?1000/v:null,fmt:x=>psec(x),sm:7,band:1},
+  {k:'hr',label:'Hartslag',unit:'bpm',col:'var(--c-hr)',fmt:x=>n0.format(x)},
+  {k:'alt',label:'Hoogte',unit:'m',col:'var(--c-alt)',area:1,fmt:x=>n0.format(x)},
+  {k:'cad',label:'Cadans',unit:'spm',col:'var(--c-cad)',fmt:x=>n0.format(x),sm:5,mov:1},
+  {k:'vo',label:'Verticale oscillatie',unit:'cm',col:'var(--c-vo)',val:v=>v/10,fmt:x=>n1.format(x),sm:5,mov:1},
+  {k:'gct',label:'Grondcontacttijd',unit:'ms',col:'var(--c-gct)',fmt:x=>n0.format(x),sm:5,mov:1},
+  {k:'vr',label:'Verticale ratio',unit:'%',col:'var(--c-vo)',fmt:x=>n1.format(x),sm:5,mov:1},
+  {k:'sl',label:'Staplengte',unit:'m',col:'var(--c-cad)',val:v=>v/1000,fmt:x=>n2.format(x),sm:5,mov:1},
+  {k:'pwr',label:'Vermogen',unit:'W',col:'var(--c-hr)',fmt:x=>n0.format(x),sm:5,mov:1}];
+const COLBY=[['spd','Pace'],['hr','Hartslag'],['alt','Hoogte'],['cad','Cadans']];
+const effT=r=>r.mt||(r.tg&&!r.tg.multi?r.tg:null);
+function cmp(spd,t){if(!spd||!t)return null;const p=1000/spd,ps=1000/t.lo,pf=1000/t.hi,tol=Math.abs(ps-pf)<1?5:0;
+  if(p>ps+tol)return['slow',p-ps];if(p<pf-tol)return['fast',pf-p];return['ok',0]}
+const tStr=t=>{const a=pace(t.hi),b=pace(t.lo);return a===b?a:a+'–'+b};
+
+function openRun(id){
+  const r=RUNS.find(x=>x.id===id);if(!r){location.hash='runs';return}
+  cur=r;editing=false;
+  $('#rName').textContent=r.name;
+  $('#rDate').textContent=`${dLong.format(r.start)} · ${tFmt.format(r.start)}${r.wkt&&r.wkt!==r.name?' · workout '+r.wkt:''}${r.demo?' · voorbeeld':''}`;
+  const avail=COLBY.filter(([k])=>r.s[k]);if(!r.s[colorKey])colorKey=avail.length?avail[0][0]:'spd';
+  $('#colBy').innerHTML=avail.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===colorKey}">${l}</button>`).join('');
+  $('#hero').innerHTML=`<div>Afstand<span class="n">${km(r.dist)}<small> km</small></span></div><div>Tijd<span class="n">${dur(r.tm)}</span></div><div>Gem. pace<span class="n">${pace(r.spd)}<small> /km</small></span></div>`;
+  renderTarget();renderStats();renderZones();renderLaps();buildCharts();
+  requestAnimationFrame(()=>{runMap();drawCharts()})}
+
+function renderTarget(){
+  const r=cur,t=effT(r),el=$('#tgt');let h='<h4>Doel pace</h4>';
+  const wl=r.laps.filter(l=>l.tgt);
+  if(wl.length){const ok=wl.filter(l=>cmp(l.spd,l.tgt)[0]==='ok').length;
+    const sp=wl.reduce((s,l)=>s+l.d,0)/wl.reduce((s,l)=>s+l.tm,0);
+    h+=`<div class="tg"><div class="big n">${r.tg&&!r.tg.multi?tStr(r.tg):'per ronde'}<small style="font:500 13px Barlow"> /km</small></div><div class="st">Uit je workout${r.wkt?' <b>'+esc(r.wkt)+'</b>':''}. <b>${ok} van ${wl.length}</b> doelrondes binnen doel, gemiddeld <b>${pace(sp)}</b> /km.</div></div>`}
+  else if(t){const c=cmp(r.spd,t),lbl={ok:'binnen doel',slow:`${Math.round(c[1])} s/km langzamer`,fast:`${Math.round(c[1])} s/km sneller`}[c[0]];
+    h+=`<div class="tg"><div class="big n">${tStr(t)}<small style="font:500 13px Barlow"> /km</small></div><div class="st">Gemiddeld <b>${pace(r.spd)}</b> /km: <b class="${c[0]}">${lbl}</b>.${r.mt?' Zelf ingesteld.':''}</div><button class="pill" id="tEdit">Wijzig</button></div>`}
+  else h+=`<div class="tg"><div class="st">Deze training had geen doel pace in een workout. Stel er zelf een in om je rondes te vergelijken.</div><button class="pill" id="tEdit">Instellen</button></div>`;
+  if(editing){const m=r.mt||{};h+=`<div class="ed"><input id="tA" inputmode="numeric" placeholder="4:30" aria-label="Snelste pace" value="${m.hi?pace(m.hi):''}"> tot <input id="tB" inputmode="numeric" placeholder="4:40" aria-label="Langzaamste pace" value="${m.lo?pace(m.lo):''}"> /km <button class="pill" id="tSave">Opslaan</button>${r.mt?'<button class="pill" id="tDel">Verwijder</button>':''}</div>`}
+  el.innerHTML=h}
+$('#tgt').addEventListener('click',async e=>{
+  const id=e.target.id;if(!id)return;
+  if(id==='tEdit'){editing=!editing;renderTarget();const a=$('#tA');a&&a.focus();return}
+  if(id==='tSave'||id==='tDel'){
+    if(id==='tSave'){const ps=v=>{const m=String(v).trim().replace('.',':').match(/^(\d{1,2}):?(\d{2})$/);return m?+m[1]*60+ +m[2]:null};
+      let a=ps($('#tA').value),b=ps($('#tB').value);if(a==null&&b==null){toast('Vul een pace in, bijvoorbeeld 4:30');return}
+      a=a??b;b=b??a;if(a>b)[a,b]=[b,a];cur.mt={lo:1000/b,hi:1000/a}}
+    else cur.mt=null;
+    editing=false;if(!cur.demo)await DB.put(cur);renderTarget();renderLaps();drawCharts();renderList()}});
+
+function renderStats(){
+  const r=cur,it=[];
+  const add=(l,v,u)=>{if(v!=null&&v!==''&&!Number.isNaN(v))it.push(`<div>${l}<span class="n">${v}${u?`<small> ${u}</small>`:''}</span></div>`)};
+  add('Gem. hartslag',r.hr&&n0.format(r.hr),'bpm');add('Max. hartslag',r.maxHr&&n0.format(r.maxHr),'bpm');
+  add('Cadans',r.cad&&n0.format(r.cad),'spm');add('Verticale oscillatie',r.vo&&n1.format(r.vo/10),'cm');
+  add('Verticale ratio',r.vr&&n1.format(r.vr),'%');add('Grondcontacttijd',r.gct&&n0.format(r.gct),'ms');
+  add('Staplengte',r.sl&&n2.format(r.sl/1000),'m');add('Stijging',r.asc!=null&&n0.format(r.asc),'m');add('Daling',r.desc!=null&&n0.format(r.desc),'m');
+  add('Snelste pace',r.maxSpd&&pace(r.maxSpd),'/km');add('Vermogen',r.pwr&&n0.format(r.pwr),'W');add('Calorieën',r.kcal&&n0.format(r.kcal),'kcal');
+  add('Totale tijd',r.el&&Math.abs(r.el-r.tm)>20?dur(r.el):null,'');add('Aeroob trainingseffect',r.te&&n1.format(r.te),'');
+  $('#stats').innerHTML=it.join('')}
+
+function renderZones(){
+  const s=cur.s,el=$('#zones');if(!s.hr){el.hidden=true;return}el.hidden=false;
+  const M=maxHr(),Z=[[.5,'Z1 Herstel'],[.6,'Z2 Duur'],[.7,'Z3 Tempo'],[.8,'Z4 Drempel'],[.9,'Z5 Maximaal']],t=[0,0,0,0,0];
+  for(let i=1;i<s.hr.length;i++){const v=s.hr[i];if(v==null)continue;const dt=Math.min(30,s.t[i]-s.t[i-1]),f=v/M;let z=-1;for(let j=4;j>=0;j--)if(f>=Z[j][0]){z=j;break}if(z>=0)t[z]+=dt}
+  const tot=t.reduce((a,b)=>a+b,0)||1,cols=['#8aa4b8','#3d97d6','#5bb06a','#f2a23a','#d6352a'];
+  el.innerHTML=`<h4>Hartslagzones <span style="font-weight:500;color:var(--mut);font-size:13px">· max ${M} bpm</span></h4>`+Z.map(([f,l],i)=>`<div class="zr"><span>${l}<br><small style="color:var(--mut)">${Math.round(f*M)}–${Math.round((Z[i+1]?Z[i+1][0]:1)*M)}</small></span><span class="tr"><i style="width:${(t[i]/tot*100).toFixed(1)}%;background:${cols[i]}"></i></span><span class="t">${dur(t[i])}</span></div>`).join('')}
+
+function renderLaps(){
+  const r=cur,el=$('#laps'),L=r.laps;if(!L.length){el.hidden=true;return}el.hidden=false;
+  const mt=r.mt||(r.tg&&!r.tg.multi?r.tg:null),hasT=L.some(l=>l.tgt)||mt,hasVo=L.some(l=>l.vo),hasCad=L.some(l=>l.cad);
+  let h=`<h4>${r.autoLaps?'Kilometers':'Rondes'}</h4><div class="scroll"><table><thead><tr><th>#</th><th>Km</th><th>Tijd</th><th>Pace</th>${hasT?'<th>Doel</th>':''}<th>Hartsl.</th>${hasCad?'<th>Cadans</th>':''}${hasVo?'<th>VO</th>':''}</tr></thead><tbody>`;
+  L.forEach((l,i)=>{const t=l.tgt||(l.int==null||l.int===0?mt:null),c=t&&cmp(l.spd,t),rest=l.int!=null&&l.int!==0;
+    h+=`<tr class="${rest?'rest':''}"><td>${i+1}${l.name?' <small style="color:var(--mut)">'+esc(l.name)+'</small>':''}</td><td>${km(l.d)}</td><td>${dur(l.tm)}</td><td class="${c?c[0]:''}"><b>${pace(l.spd)}</b></td>${hasT?`<td>${t?tStr(t):l.thr?l.thr.join('–')+' bpm':''}</td>`:''}<td>${l.hr?n0.format(l.hr):'–'}</td>${hasCad?`<td>${l.cad?n0.format(l.cad):'–'}</td>`:''}${hasVo?`<td>${l.vo?n1.format(l.vo/10):'–'}</td>`:''}</tr>`});
+  h+='</tbody></table></div>'+(hasT?'<p class="hint" style="margin:8px 0 0"><span class="ok">●</span> binnen doel <span class="slow">●</span> te langzaam <span class="fast">●</span> te snel</p>':'');
+  el.innerHTML=h}
+
+/* grafieken */
+function smooth(a,w){if(!w)return a;const o=new Array(a.length);for(let i=0;i<a.length;i++){let s=0,n=0;for(let j=Math.max(0,i-w);j<=Math.min(a.length-1,i+w);j++)if(a[j]!=null){s+=a[j];n++}o[i]=a[i]==null||!n?null:s/n}return o}
+function buildCharts(){
+  const s=cur.s;charts=[];let h='';
+  for(const c of CH){if(!s[c.k])continue;
+    let v=s[c.k].map((x,i)=>x==null?null:c.mov&&s.spd&&s.spd[i]!=null&&s.spd[i]<1.2?null:c.val?c.val(x):x);
+    v=smooth(v,c.sm);if(v.filter(x=>x!=null).length<5)continue;
+    charts.push({...c,v});h+=`<div class="ch"><div class="hd">${c.label}<span data-r="${c.k}"></span></div><div class="fig" data-k="${c.k}"><svg></svg></div></div>`}
+  $('#charts').innerHTML=h;
+  for(const c of charts){c.el=$(`.fig[data-k="${c.k}"]`);c.svg=c.el.firstChild;c.ro=c.el;chartRO.observe(c.el);setRead(c,null)}}
+const chartRO=new ResizeObserver(()=>drawCharts());
+function nice(x){const p=10**Math.floor(Math.log10(x)),f=x/p;return(f<1.5?1:f<3?2:f<7?5:10)*p}
+function drawCharts(){if(!cur)return;for(const c of charts)drawChart(c)}
+function drawChart(c){
+  const svg=c.svg,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const l0=40,r0=6,t0=8,b0=20,w=W-l0-r0,h=H-t0-b0,xs=cur.s.d,D=xs[xs.length-1]||1;
+  const q=c.v.filter(x=>x!=null).sort((a,b)=>a-b);let lo=q[Math.floor(q.length*.02)],hi=q[Math.ceil(q.length*.98)-1];
+  const bands=[];
+  if(c.band){const mt=effT(cur);for(const l of cur.laps){const t=l.tgt||(!cur.laps.some(x=>x.tgt)&&mt&&(l.int==null||l.int===0)?mt:null);if(t&&l.d0!=null)bands.push([l.d0,l.d0+l.d,1000/t.hi,1000/t.lo])}
+    if(!bands.length&&mt)bands.push([0,D,1000/mt.hi,1000/mt.lo]);
+    for(const b of bands){lo=Math.min(lo,b[2]);hi=Math.max(hi,b[3])}}
+  if(hi-lo<1e-6){lo-=1;hi+=1}const pd=(hi-lo)*.08;lo-=pd;hi+=pd;
+  const X=d=>l0+d/D*w,Y=v=>{const f=(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo);return t0+(c.inv?f:1-f)*h};
+  let p='',pen=false;for(let i=0;i<c.v.length;i++){const v=c.v[i];if(v==null){pen=false;continue}p+=(pen?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1);pen=true}
+  let g='';for(let k=0;k<3;k++){const v=lo+(hi-lo)*(k+.5)/3,y=Y(v);g+=`<line x1="${l0}" x2="${W-r0}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${l0-6}" y="${y+4}" text-anchor="end">${c.fmt(v)}</text>`}
+  const st=nice(D/1000/(W<520?3:6));for(let k=0;k<=D/1000+1e-9;k+=st)g+=`<text x="${X(k*1000)}" y="${H-4}" text-anchor="middle">${k?n0.format(k)+(k+st>D/1000?' km':''):'0'}</text>`;
+  let bd='';for(const b of bands)bd+=`<rect x="${X(b[0])}" width="${Math.max(1,X(b[1])-X(b[0]))}" y="${Math.min(Y(b[2]),Y(b[3]))}" height="${Math.max(2,Math.abs(Y(b[3])-Y(b[2])))}" fill="var(--ok)" opacity=".18"/>`;
+  const area=c.area&&p?`<path d="${p}L${X(D)} ${t0+h}L${l0} ${t0+h}Z" fill="${c.col}" opacity=".15"/>`:'';
+  svg.innerHTML=g+bd+area+`<path d="${p}" fill="none" style="stroke:${c.col}" stroke-width="1.8" stroke-linejoin="round"/><line class="cur" y1="${t0}" y2="${t0+h}" stroke="var(--ink)" stroke-width="1" style="display:none"/><circle class="cd" r="4" style="fill:${c.col};display:none" stroke="var(--sf)" stroke-width="2"/>`;
+  c.X=X;c.Y=Y;c.l0=l0;c.w=w;c.D=D}
+function setRead(c,i){const el=$(`[data-r="${c.k}"]`);if(!el)return;
+  if(i==null){const q=c.v.filter(x=>x!=null),a=c.k==='spd'?1000/cur.spd:q.reduce((s,x)=>s+x,0)/q.length;el.innerHTML=`gem. ${c.fmt(a)} <small style="font:500 12px Barlow;color:var(--mut)">${c.unit}</small>`;return}
+  const v=c.v[i];el.innerHTML=`${v==null?'–':c.fmt(v)} <small style="font:500 12px Barlow;color:var(--mut)">${c.unit} · ${km(cur.s.d[i])} km</small>`}
+function setCursor(i){
+  for(const c of charts){const ln=c.svg.querySelector('.cur'),cd=c.svg.querySelector('.cd');if(!ln)continue;
+    if(i==null){ln.style.display=cd.style.display='none';setRead(c,null);continue}
+    const x=c.X(cur.s.d[i]);ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display='';
+    if(c.v[i]!=null){cd.setAttribute('cx',x);cd.setAttribute('cy',c.Y(c.v[i]));cd.style.display=''}else cd.style.display='none';setRead(c,i)}
+  if(cursorMk&&rmap){const s=cur.s;if(i!=null&&s.lat&&s.lat[i]!=null){cursorMk.setLatLng([s.lat[i],s.lon[i]]).addTo(rmap)}else cursorMk.remove()}}
+$('#charts').addEventListener('pointermove',scrub);$('#charts').addEventListener('pointerdown',scrub);
+$('#charts').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')setCursor(null)});
+function scrub(e){const f=e.target.closest('.fig');if(!f)return;const c=charts.find(x=>x.k===f.dataset.k);if(!c||!c.w)return;
+  const rc=f.getBoundingClientRect(),d=Math.max(0,Math.min(1,(e.clientX-rc.left-c.l0)/c.w))*c.D,xs=cur.s.d;
+  let a=0,b=xs.length-1;while(b-a>1){const m=(a+b)>>1;if(xs[m]<d)a=m;else b=m}setCursor(Math.abs(xs[a]-d)<Math.abs(xs[b]-d)?a:b)}
+
+/* kaart van een training */
+const tileURL=dark=>`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`;
+const tileOpt={subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'};
+function runMap(){
+  const box=$('#rmap'),s=cur.s;
+  if(!window.L){box.innerHTML='<p class="nomap">De kaart kon niet laden. Controleer je internetverbinding.</p>';return}
+  if(!s.lat||s.lat.filter(x=>x!=null).length<2){if(rmap){rmap.remove();rmap=null}box.innerHTML='<p class="nomap">Geen GPS-route bij deze training (loopband of binnen?).</p>';$('#colBy').hidden=$('#leg').hidden=true;return}
+  $('#colBy').hidden=$('#leg').hidden=false;
+  if(!rmap){box.innerHTML='';rmap=L.map(box,{zoomControl:false,preferCanvas:true,tap:false});rTiles=L.tileLayer(tileURL(isDark()),tileOpt).addTo(rmap);
+    cursorMk=L.circleMarker([0,0],{radius:8,color:'#fff',weight:3,fillColor:'#15171a',fillOpacity:1})}
+  else rTiles.setUrl(tileURL(isDark()));
+  rmap.invalidateSize();drawRoute();
+  const ll=[];for(let i=0;i<s.lat.length;i++)if(s.lat[i]!=null)ll.push([s.lat[i],s.lon[i]]);
+  rmap.fitBounds(L.latLngBounds(ll),{padding:[28,28]})}
+function drawRoute(){
+  const s=cur.s,k=colorKey,v=s[k];if(rLay)rLay.remove();rLay=L.layerGroup().addTo(rmap);
+  const ll=[];for(let i=0;i<s.lat.length;i++)if(s.lat[i]!=null)ll.push([s.lat[i],s.lon[i]]);
+  L.polyline(ll,{color:'#000',weight:9,opacity:.28,interactive:false}).addTo(rLay);
+  const vs=v?smooth(v,k==='spd'||k==='cad'?4:1):null,q=vs?vs.filter(x=>x!=null).sort((a,b)=>a-b):[],lo=q[Math.floor(q.length*.05)],hi=q[Math.floor(q.length*.95)];
+  let seg=[],b=-1;const flush=()=>{if(seg.length>1)L.polyline(seg,{color:RAMP[b],weight:5,opacity:1,interactive:false}).addTo(rLay)};
+  for(let i=0;i<s.lat.length;i++){if(s.lat[i]==null)continue;const x=vs&&vs[i];const bi=x!=null&&hi>lo?Math.max(0,Math.min(6,Math.floor((x-lo)/(hi-lo)*7))):3;
+    if(bi!==b&&seg.length){flush();seg=[seg[seg.length-1]]}b=bi;seg.push([s.lat[i],s.lon[i]])}flush();
+  let nk=1;for(let i=0;i<s.d.length;i++)if(s.d[i]>=nk*1000){if(s.lat[i]!=null)L.marker([s.lat[i],s.lon[i]],{icon:L.divIcon({className:'km',html:nk,iconSize:[22,17]}),interactive:false,keyboard:false}).addTo(rLay);nk++}
+  L.circleMarker(ll[0],{radius:7,color:'#fff',weight:3,fillColor:'#1f8a4c',fillOpacity:1}).addTo(rLay);
+  L.circleMarker(ll[ll.length-1],{radius:7,color:'#fff',weight:3,fillColor:'#15171a',fillOpacity:1}).addTo(rLay);
+  const f=k==='spd'?x=>pace(x)+' /km':k==='hr'?x=>Math.round(x)+' bpm':k==='alt'?x=>Math.round(x)+' m':x=>Math.round(x)+' spm';
+  const lab=k==='spd'?['langzaam','snel']:['laag','hoog'];
+  $('#leg').innerHTML=q.length?`<span>${lab[0]} ${f(lo)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${f(hi)} ${lab[1]}</span>`:''}
+$('#colBy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;colorKey=b.dataset.k;$$('#colBy button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRoute()});
+$('#back').addEventListener('click',()=>{if(history.length>1&&backOK)history.back();else location.hash='runs'});
+
+/* ---------- heatmap ---------- */
+let hmap=null,heat=null,hPer=0,hFirst=true,hSpots=[];
+const PER=[[0,'Alles'],[365,'12 maanden'],[90,'3 maanden'],[30,'30 dagen']];
+const LUT=(()=>{const st=[[0,74,42,154],[.35,212,52,79],[.62,255,138,61],[.85,255,211,107],[1,255,247,224]],o=new Uint8ClampedArray(1024);
+  for(let i=0;i<256;i++){const t=i/255;let j=0;while(j<st.length-2&&t>st[j+1][0])j++;const a=st[j],b=st[j+1],f=(t-a[0])/(b[0]-a[0]);
+    for(let c=1;c<4;c++)o[i*4+c-1]=a[c]+(b[c]-a[c])*f;o[i*4+3]=i?Math.min(255,110+i*1.6):0}return o})();
+function makeHeat(){return L.Layer.extend({
+  initialize(){this.tr=[]},
+  setData(t){this.tr=t;if(this._map)this._draw()},
+  onAdd(m){this._m=m;const c=this._c=L.DomUtil.create('canvas');c.style.cssText='position:absolute;pointer-events:none;transition:opacity .2s';m.getPanes().overlayPane.appendChild(c);m.on('moveend resize',this._draw,this);m.on('zoomstart',this._hide,this);this._draw()},
+  onRemove(m){this._c.remove();m.off('moveend resize',this._draw,this);m.off('zoomstart',this._hide,this)},
+  _hide(){this._c.style.opacity=0},
+  _draw(){const m=this._m,c=this._c,sz=m.getSize(),dp=Math.min(2,devicePixelRatio||1);
+    L.DomUtil.setPosition(c,m.containerPointToLayerPoint([0,0]));c.width=sz.x*dp;c.height=sz.y*dp;c.style.width=sz.x+'px';c.style.height=sz.y+'px';
+    const x=c.getContext('2d',{willReadFrequently:true});x.scale(dp,dp);const n=this.tr.length;if(!n){c.style.opacity=1;return}
+    const z=m.getZoom(),B=m.getBounds().pad(.1),a=Math.max(.06,Math.min(.45,1.1/Math.sqrt(n)));
+    x.lineWidth=z>=16?4.5:z>=14?3.2:z>=12?2.4:1.8;x.lineJoin=x.lineCap='round';x.strokeStyle=`rgba(0,0,0,${a})`;
+    for(const r of this.tr){const b=r.bb;if(!b||b[2]<B.getSouth()||b[0]>B.getNorth()||b[3]<B.getWest()||b[1]>B.getEast())continue;const t=r.track;x.beginPath();
+      for(let i=0;i<t.length;i+=2){const p=m.latLngToContainerPoint([t[i],t[i+1]]);i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y)}x.stroke()}
+    const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+    for(let i=3;i<d.length;i+=4){const A=d[i];if(!A)continue;const j=A*4;d[i-3]=LUT[j];d[i-2]=LUT[j+1];d[i-1]=LUT[j+2];d[i]=LUT[j+3]}
+    x.putImageData(im,0,0);c.style.opacity=1}})}
+function heatRuns(){const now=Date.now();return RUNS.filter(r=>r.track&&r.track.length>=4&&(!hPer||now-r.start<=hPer*864e5))}
+function hotspots(list){
+  const cnt=new Map(),CL=.004,CO=.006;
+  for(const r of list){const seen=new Set(),t=r.track;for(let i=0;i<t.length;i+=2){const k=Math.round(t[i]/CL)+','+Math.round(t[i+1]/CO);if(!seen.has(k)){seen.add(k);cnt.set(k,(cnt.get(k)||0)+1)}}}
+  const all=[...cnt].sort((a,b)=>b[1]-a[1]),pick=[];
+  for(const [k,c] of all){const [a,b]=k.split(',').map(Number);if(pick.some(p=>Math.abs(p.a-a)<=3&&Math.abs(p.b-b)<=3))continue;pick.push({a,b,c,lat:a*CL,lon:b*CO});if(pick.length>=6)break}
+  return pick}
+function openHeat(){
+  $('#hper').innerHTML=PER.map(([d,l])=>`<button data-d="${d}" aria-pressed="${d===hPer}">${l}</button>`).join('');
+  if(!window.L){$('#hmap').innerHTML='<p class="nomap" style="color:#bbb">De kaart kon niet laden. Controleer je internetverbinding.</p>';return}
+  if(!hmap){hmap=L.map('hmap',{zoomControl:false,preferCanvas:true});L.tileLayer(tileURL(true),tileOpt).addTo(hmap);heat=new(makeHeat())().addTo(hmap)}
+  hmap.invalidateSize();
+  const list=heatRuns();hSpots=hotspots(list);heat.setData(list);
+  const kmT=list.reduce((s,r)=>s+r.dist,0);
+  $('#hsum').textContent=list.length?`${list.length} runs · ${n0.format(kmT/1000)} km in deze periode${DEMO?' · voorbeelddata':''}`:'Geen runs met GPS in deze periode.';
+  $('#hlist').innerHTML=hSpots.map((p,i)=>`<button class="hs" data-i="${i}"><b>${i+1}</b><span>${p.c} ${p.c===1?'run':'runs'} kwamen hier langs<br><small>${n1.format(p.lat)}° N, ${n1.format(p.lon)}° ${p.lon<0?'W':'O'}</small></span><small>Toon ›</small></button>`).join('')||'<p>Nog geen hotspots.</p>';
+  if(hFirst&&hSpots.length){hFirst=false;const top=hSpots[0],near=list.filter(r=>Math.abs((r.bb[0]+r.bb[2])/2-top.lat)<.3&&Math.abs((r.bb[1]+r.bb[3])/2-top.lon)<.45);
+    const b=L.latLngBounds(near.flatMap(r=>[[r.bb[0],r.bb[1]],[r.bb[2],r.bb[3]]]));hmap.fitBounds(b,{padding:[20,20],maxZoom:15})}
+  else if(hFirst)hmap.setView([52.1,5.3],7)}
+$('#hper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hPer=+b.dataset.d;openHeat()});
+$('#hlist').addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;const p=hSpots[+b.dataset.i];hmap.flyTo([p.lat,p.lon],15,{duration:.8});$('#hdet').open=false});
+
+/* ---------- totalen ---------- */
+function renderTotals(){
+  const el=$('#st');if(!RUNS.length){el.innerHTML='<p class="empty">Importeer trainingen om je totalen te zien.</p>';return}
+  const y=new Date().getFullYear(),yr=RUNS.filter(r=>new Date(r.start).getFullYear()===y),sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+  let h=`${DEMO?'<p class="demo"><b>Voorbeelddata.</b> Importeer je eigen trainingen om je echte totalen te zien.</p>':''}<div class="tiles">
+    <div>Kilometers ${y}<span class="n">${n0.format(sum(yr,'dist')/1000)}</span></div><div>Runs ${y}<span class="n">${yr.length}</span></div>
+    <div>Tijd ${y}<span class="n">${Math.round(sum(yr,'tm')/3600)}<small> uur</small></span></div><div>Hoogtemeters ${y}<span class="n">${n0.format(sum(yr,'asc'))}<small> m</small></span></div></div>`;
+  const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()};
+  const W=16,now=mon(Date.now()),wk=[];for(let i=W-1;i>=0;i--){const s=new Date(now);s.setDate(s.getDate()-7*i);wk.push({s:s.getTime(),d:0})}
+  for(const r of RUNS){const m=mon(r.start),w=wk.find(x=>x.s===m);if(w)w.d+=r.dist}
+  const mx=Math.max(1,...wk.map(w=>w.d)),avg=wk.slice(-8).reduce((s,w)=>s+w.d,0)/8;
+  h+=`<div class="box"><h4>Kilometers per week</h4><p class="hint" style="margin:0">Gemiddeld ${n1.format(avg/1000)} km per week over de laatste 8 weken</p><div class="wk">${wk.map((w,i)=>`<div class="${i===W-1?'now':''}"><b>${w.d?n0.format(w.d/1000):''}</b><i style="height:${(w.d/mx*100).toFixed(1)}%"></i>${i%4===3||i===W-1?new Date(w.s).getDate()+'/'+(new Date(w.s).getMonth()+1):'&nbsp;'}</div>`).join('')}</div></div>`;
+  const best=(f,k,dir)=>{const c=RUNS.filter(f);if(!c.length)return null;return c.reduce((a,b)=>(dir*(b[k]-a[k])>0?b:a))};
+  const R=[['Langste run',best(()=>1,'dist',1),r=>km(r.dist)+' km'],['Snelste gem. pace (5 km+)',best(r=>r.dist>=4950,'spd',1),r=>pace(r.spd)+' /km'],['Meeste hoogtemeters',best(r=>r.asc!=null,'asc',1),r=>n0.format(r.asc)+' m'],['Hoogste gem. cadans',best(r=>r.cad,'cad',1),r=>n0.format(r.cad)+' spm']].filter(x=>x[1]);
+  h+=`<div class="box"><h4>Records</h4>${R.map(([l,r,f])=>`<button class="rec" data-id="${r.id}"><span>${l}<br><small style="color:var(--mut)">${dShort.format(r.start)} · ${esc(r.name)}</small></span><span class="n">${f(r)}</span></button>`).join('')}</div>`;
+  const all=sum(RUNS,'dist');h+=`<div class="box"><h4>Alles bij elkaar</h4><div class="grid"><div>Runs<span class="n">${RUNS.length}</span></div><div>Kilometers<span class="n">${n0.format(all/1000)}</span></div><div>Tijd<span class="n">${Math.round(sum(RUNS,'tm')/3600)}<small> uur</small></span></div><div>Gem. pace<span class="n">${pace(all/sum(RUNS,'tm'))}<small> /km</small></span></div></div></div>`;
+  el.innerHTML=h}
+$('#st').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b)location.hash='run-'+b.dataset.id});
+
+/* ---------- importeren ---------- */
+$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)await importFiles(fs)});
+async function importFiles(files){
+  const q=files.map(f=>({name:f.name,get:()=>f.arrayBuffer()})),res={add:0,dup:0,skip:0,err:0};let done=0;
+  const have=new Set((await DB.all()).map(r=>r.id));
+  while(q.length){
+    const it=q.shift(),ext=(it.name.split('.').pop()||'').toLowerCase();
+    toast(`Bezig met importeren… ${res.add} nieuw<br><small>${esc(it.name.split('/').pop())}</small><progress max="${done+q.length+1}" value="${done}"></progress>`,0);
+    try{
+      if(ext==='zip'){const ent=await unzip(await it.get());q.unshift(...ent.filter(x=>/\.(fit|gpx|tcx|zip)$/i.test(x.name)));continue}
+      if(!['fit','gpx','tcx'].includes(ext)){continue}
+      const r=await ingestBuffer(await it.get(),it.name);
+      if(r.skip){res.skip++}else if(have.has(r.id)){res.dup++}else{await DB.put(r);have.add(r.id);res.add++}
+    }catch(err){res.err++;console.warn(it.name,err)}
+    done++;if(done%5===0)await new Promise(r=>setTimeout(r))}
+  await load();
+  toast(`<b>${res.add} ${res.add===1?'training':'trainingen'} toegevoegd.</b>${res.dup?` ${res.dup} stonden er al in.`:''}${res.skip?` ${res.skip} overgeslagen (geen hardloopactiviteit of geen track).`:''}${res.err?` ${res.err} konden niet gelezen worden.`:''}`,6000);
+  if(res.add)location.hash='runs';route(true)}
+
+/* ---------- voorbeelddata ---------- */
+function makeDemo(){
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const C=[52.0907,5.1214],mLa=1/111320,mLo=1/(111320*Math.cos(C[0]*Math.PI/180));
+  const loop=(cx,cy,r,k,ph)=>{const a=[];for(let i=0;i<=k;i++){const t=i/k*2*Math.PI,rr=r*(1+.16*Math.sin(3*t+ph)+.07*Math.cos(5*t));a.push([cx+rr*Math.cos(t),cy+rr*Math.sin(t)*.8])}return a};
+  const ob=(()=>{const a=[];for(let i=0;i<=24;i++)a.push([300+i*210,-900+Math.sin(i/3)*140]);return a.concat(a.slice(0,-1).reverse())})();
+  const RT=[loop(-700,250,850,30,1),loop(200,-150,1500,40,2),ob];
+  const plan=[[1,0,6.3,328],[3,1,10.4,322],[5,0,0,0,'int'],[8,2,8.1,340],[10,0,6.1,325],[12,1,12.2,336],[15,0,0,0,'int'],[17,2,7.6,331],[19,0,5.4,318],[22,1,14.1,342],[26,0,0,0,'int'],[29,2,9,333],[33,0,6.2,326],[36,1,10.3,319],[40,0,5.1,334],[44,2,8.2,328],[50,1,11,330],[57,0,6,324]];
+  const names=['Rondje park','Lange duurloop','Langs de rivier'],runs=[];
+  for(const [ago,ri,dk,ps,ty] of plan){
+    const path=RT[ri],cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));const PL=cum[cum.length-1];
+    const at=d=>{d%=PL;let i=1;while(i<cum.length-1&&cum[i]<d)i++;const f=(d-cum[i-1])/(cum[i]-cum[i-1]||1);return[path[i-1][0]+(path[i][0]-path[i-1][0])*f,path[i-1][1]+(path[i][1]-path[i-1][1])*f]};
+    let segs;const tgt={lo:1000/280,hi:1000/270};
+    if(ty==='int'){segs=[[1600,350,0,2]];for(let k=0;k<5;k++){segs.push([1000,273+rnd()*10-3,1,0]);segs.push([400,385,2,1])}segs.push([1500,352,4,3])}
+    else segs=[[dk*1000,ps,null,null]];
+    const d0=new Date();d0.setDate(d0.getDate()-ago);d0.setHours(ago%2?7:18,ago%2?15:40,0,0);const T0=Math.floor(d0/1000);
+    const ox=(rnd()-.5)*10,oy=(rnd()-.5)*10,pts=[],laps=[];let t=T0,d=0,hr=92,lapSt=T0,lapD=0;
+    for(const [len,sp,step,int] of segs){const end=d+len;
+      while(d<end){const spd=1000/sp*(1+.035*Math.sin(d/380)+(rnd()-.5)*.04);d+=spd*2;t+=2;
+        const [e,n]=at(d);const hss=58+spd*30+(t-T0)/600;hr+=(hss-hr)*.045;const cad=148+spd*7.5+(rnd()-.5)*3,sl=spd/(cad/60)*1000,vo=96-spd*4+(rnd()-.5)*4;
+        pts.push({t,lat:C[0]+(n+oy+(rnd()-.5)*3)*mLa,lon:C[1]+(e+ox+(rnd()-.5)*3)*mLo,alt:4+4*Math.sin(d/700+ri)+2*Math.sin(d/230),hr:Math.round(hr+(rnd()-.5)*2),spd,cad,vo,gct:330-spd*25+(rnd()-.5)*8,sl,vr:vo/sl*100,pwr:Math.round(80*spd+(rnd()-.5)*12),d})}
+      if(step!=null){laps.push({st:lapSt,el:t-lapSt,tm:t-lapSt,d:d-lapD,spd:(d-lapD)/(t-lapSt),int,step});lapSt=t;lapD=d}}
+    const steps=ty==='int'?[{i:0,name:'Warming-up',ttype:2,int:2},{i:1,name:'Interval',ttype:0,tval:0,lo:Math.round(tgt.lo*1000),hi:Math.round(tgt.hi*1000),int:0},{i:2,name:'Herstel',ttype:2,int:1},{i:3,name:'',dtype:6,ttype:2},{i:4,name:'Cooling-down',ttype:2,int:3}]:[];
+    const r=finishRun({src:'voorbeeld',demo:1,name:ty==='int'?'Intervallen 5×1 km':names[ri],wkt:ty==='int'?'5×1 km op 4:30–4:40':'',pts,laps,steps,kcal:Math.round(d/1000*66),te:ty==='int'?3.8:2.6+rnd()});
+    if(!ty&&ri===1&&ago<20)r.mt={lo:1000/335,hi:1000/320};runs.push(r)}
+  return runs}
+
+/* ---------- navigatie ---------- */
+let listY=0,backOK=false;const views={list:'#v-list',run:'#v-run',heat:'#v-heat',stats:'#v-stats'};let curV='list';
+function show(v){if(curV==='list')listY=scrollY;for(const [k,s] of Object.entries(views))$(s).hidden=k!==v;curV=v;
+  $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v||(v==='run'&&a.dataset.v==='list')));
+  $$('.nav a').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
+  document.body.style.overflow=v==='heat'?'hidden':''}
+let lastH='';
+function route(force){const h=location.hash.slice(1)||'runs';if(h===lastH&&!force)return;const prev=lastH;lastH=h;
+  if(h.startsWith('run-')){backOK=prev===''||prev==='runs';show('run');scrollTo(0,0);openRun(+h.slice(4))}
+  else if(h==='heatmap'){show('heat');openHeat()}
+  else if(h==='totaal'){show('stats');scrollTo(0,0);renderTotals()}
+  else{show('list');renderList();requestAnimationFrame(()=>scrollTo(0,listY))}}
+addEventListener('hashchange',()=>route());
+
+/* ---------- intervals.icu ---------- */
+let ICU=null;try{ICU=JSON.parse(localStorage.getItem('mijnruns.icu')||'null')}catch(e){}
+const saveIcu=()=>{try{ICU?localStorage.setItem('mijnruns.icu',JSON.stringify(ICU)):localStorage.removeItem('mijnruns.icu')}catch(e){}};
+let syncing=false;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+async function icuFetch(path){
+  let r;try{r=await fetch('https://intervals.icu/api/v1/'+path,{headers:{Authorization:'Basic '+btoa('API_KEY:'+ICU.key)},referrerPolicy:'no-referrer',cache:'no-store'})}
+  catch(e){const x=new Error('net');x.code='net';throw x}
+  if(r.status===401||r.status===403){const x=new Error('auth');x.code='auth';throw x}
+  if(!r.ok){const x=new Error('http '+r.status);x.code=r.status;throw x}
+  return r}
+async function icuSync(manual){
+  if(!ICU||syncing)return;syncing=true;$('#syncBtn').classList.add('spin');
+  const res={add:0,skip:0,err:0};
+  try{
+    const now=new Date(),from=new Date(ICU.last?ICU.last-3*864e5:now.getTime()-365*864e5),to=new Date(now.getTime()+864e5);
+    toast('Nieuwe runs ophalen van Intervals.icu…',0);
+    const list=await(await icuFetch(`athlete/${encodeURIComponent(ICU.id)}/activities?oldest=${ymd(from)}&newest=${ymd(to)}`)).json();
+    const done=new Set(ICU.done||[]),have=new Set((await DB.all()).map(r=>r.id));
+    const runs=(Array.isArray(list)?list:[]).filter(a=>a&&a.id&&/run/i.test(String(a.type||''))&&!done.has(String(a.id)));
+    let i=0;
+    for(const a of runs){i++;
+      toast(`Runs ophalen… ${i} van ${runs.length}<progress max="${runs.length}" value="${i-1}"></progress>`,0);
+      try{const buf=await(await icuFetch(`activity/${encodeURIComponent(a.id)}/file`)).arrayBuffer();
+        const r=await ingestBuffer(buf,String(a.id));
+        if(r.skip)res.skip++;else{if(a.name&&typeof a.name==='string')r.name=a.name.slice(0,80);if(!have.has(r.id)){await DB.put(r);have.add(r.id);res.add++}}
+        done.add(String(a.id))}
+      catch(e){if(e.code==='auth'||e.code==='net')throw e;if(e.code===404||e.code===422){res.skip++;done.add(String(a.id))}else res.err++}}
+    ICU.done=[...done].slice(-3000);ICU.last=Date.now();ICU.ok=true;saveIcu();
+    if(res.add){await load();route(true)}
+    toast(res.add?`<b>${res.add} nieuwe ${res.add===1?'run':'runs'} opgehaald.</b>${res.skip?` ${res.skip} zonder bestand overgeslagen.`:''}`:manual?'Je bent helemaal bij, geen nieuwe runs.':'',res.add||manual?4000:1);
+  }catch(e){
+    if(e.code==='auth'){ICU.ok=false;saveIcu();toast('<b>Intervals.icu weigert de koppeling.</b> Controleer je atleet-ID en API-sleutel in de instellingen.',7000)}
+    else toast(manual?'Intervals.icu is niet bereikbaar. Probeer het later opnieuw.':'',manual?5000:1)}
+  finally{syncing=false;$('#syncBtn').classList.remove('spin');icuUI()}}
+function icuUI(){
+  $('#syncBtn').hidden=!ICU;$('#icuOff').hidden=!!ICU;$('#icuOn').hidden=!ICU;
+  if(ICU)$('#icuStat').textContent=`Gekoppeld als ${ICU.id}. ${ICU.ok===false?'Laatste poging mislukt: controleer je sleutel.':ICU.last?'Laatst bijgewerkt '+dShort.format(ICU.last)+' om '+tFmt.format(ICU.last)+'.':'Nog niet bijgewerkt.'} Nieuwe runs worden opgehaald zodra je de app opent.`}
+$('#icuGo').addEventListener('click',()=>{const id=$('#icuId').value.trim(),key=$('#icuKey').value.trim();
+  if(!/^i?\d+$/.test(id)||key.length<10){toast('Vul je atleet-ID (bijvoorbeeld i123456) en je API-sleutel in.');return}
+  ICU={id:id.startsWith('i')?id:'i'+id,key,last:0,done:[]};saveIcu();$('#icuKey').value='';icuUI();$('#sheet').hidden=true;icuSync(true)});
+$('#icuNow').addEventListener('click',()=>{$('#sheet').hidden=true;icuSync(true)});
+$('#icuOut').addEventListener('click',()=>{ICU=null;saveIcu();icuUI();toast('Intervals.icu is ontkoppeld. Je opgehaalde runs blijven bewaard.')});
+$('#syncBtn').addEventListener('click',()=>icuSync(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ICU&&Date.now()-(ICU.last||0)>15*60e3)icuSync(false)});
+
+/* ---------- instellingen ---------- */
+$('#setBtn').addEventListener('click',()=>{$('#maxHr').value=SET.maxHr||'';$('#maxHrAuto').textContent=`Automatisch: ${autoMax()} bpm`;$('#wipeQ').hidden=true;$('#sheet').hidden=false});
+const closeSheet=()=>{const v=+$('#maxHr').value;SET.maxHr=v>=120&&v<=230?v:null;saveSet();$('#sheet').hidden=true;if(curV==='run'&&cur)renderZones()};
+$('#close').addEventListener('click',closeSheet);$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#wipe').addEventListener('click',()=>$('#wipeQ').hidden=false);$('#wipeN').addEventListener('click',()=>$('#wipeQ').hidden=true);
+$('#wipeY').addEventListener('click',async()=>{await DB.clear();$('#sheet').hidden=true;await load();toast('Alle trainingen zijn gewist.');location.hash='runs';route(true)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(rTiles)rTiles.setUrl(tileURL(isDark()))});
+
+async function load(){const all=await DB.all();DEMO=!all.length;RUNS=(DEMO?makeDemo():all).sort((a,b)=>b.start-a.start);hFirst=true}
+(async()=>{await DB.open();await load();route(true);icuUI();if(ICU&&Date.now()-(ICU.last||0)>5*60e3)icuSync(false)})();
+}
+</script>
+</body>
+</html>
